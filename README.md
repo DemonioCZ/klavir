@@ -38,3 +38,13 @@ aktualizace). Pro ostrý provoz klíč přesuňte do GitHub Secrets.
 - Melodie písniček jsou lidové (volné dílo), přepsané z notových zápisů pro začátečníky
   (pavelhokr.cz, prodeticokoliv.cz). Prstoklad je navržený pro tuto aplikaci.
 - Písma Baloo 2 a Noto Music jsou pod licencí SIL Open Font License 1.1.
+
+## Nové písničky bez aktualizace
+
+Písničky navíc (např. vánoční koledy) jsou v souboru [`pisnicky/pisnicky.json`](pisnicky/pisnicky.json).
+Aplikace si ho po každém spuštění stáhne z GitHubu a uloží, takže písničky fungují i bez internetu.
+Stačí do souboru přidat písničku a uložit ho do větve `main` – nová verze aplikace není potřeba.
+
+Takty se zapisují stejně jako u vestavěných písniček: `"tony": "C5 G G F"` (číslo = oktáva, `:2` = půlová),
+`"prsty": "5 2 2 1"`, `"slabiky": "Pás- li ov- ce"` (pomlčka = slovo pokračuje) a `"posuny"` s nápovědou,
+když se posouvá ruka. Před uložením je dobré spustit `gradle -PjenJadro :jadro:test`, který katalog zkontroluje.

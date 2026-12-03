@@ -5,7 +5,8 @@ on:
   push:
     branches: [main]
     # Změna jen v dokumentaci nepotřebuje nové APK.
-    paths-ignore: ['**.md']
+    # nová písnička v katalogu nepotřebuje novou verzi aplikace
+    paths-ignore: ['**.md', 'pisnicky/**']
   pull_request:
   workflow_dispatch:
 
