@@ -30,9 +30,24 @@ class HudbaTest {
         return (midi / 12) * 7 + st
     }
 
+    /** Vestavěné písničky i ty z katalogu na GitHubu (pisnicky/pisnicky.json). */
+    private val katalog by lazy { KatalogPisnicek.zJsonPrisne(java.io.File("../pisnicky/pisnicky.json").readText()) }
+    private val vsechnyPisnicky by lazy { Pisnicky.vsechny + katalog }
+
+    @Test
+    fun katalogSePrecte() {
+        assertEquals(listOf("pasli_ovce_valasi", "stedrej_vecer", "stesti_zdravi"), katalog.map { it.id })
+        assertEquals("C G G F E F G C G G F E D C", katalog[0].noty.take(14).joinToString(" ") { Noty.nazev(it.midi) })
+        assertEquals(72, katalog[0].noty[0].midi) // vysoké C
+        assertEquals(3, KatalogPisnicek.spoj(Pisnicky.vsechny, katalog).size - Pisnicky.vsechny.size)
+        // stejné id jako vestavěná písnička se nepřidá podruhé
+        assertEquals(Pisnicky.vsechny.size, KatalogPisnicek.spoj(Pisnicky.vsechny, listOf(Pisnicky.skakalPes)).size)
+        assertEquals(mapOf("a" to listOf(1.0, "č\\n", true, null)), Json.cti("""{"a": [1, "\u010d\\n", true, null]}"""))
+    }
+
     @Test
     fun prstokladDavaSmysl() {
-        for (p in Pisnicky.vsechny) {
+        for (p in vsechnyPisnicky) {
             var predchoziPoloha: Int? = null
             var predchoziMelaPosun = false
             p.noty.forEachIndexed { i, n ->
@@ -53,7 +68,7 @@ class HudbaTest {
 
     @Test
     fun taktyMajiSpravnyPocetDob() {
-        for (p in Pisnicky.vsechny) {
+        for (p in vsechnyPisnicky) {
             var doby = 0f
             p.noty.forEachIndexed { i, n ->
                 if (n.novyTakt && i > 0) {
@@ -95,7 +110,7 @@ class HudbaTest {
         // slovo přes taktovou čáru
         assertTrue("klobouku" in slova)
         assertTrue("k Táboru" in Pisnicky.beziLiska.noty.map { it.slovo })
-        for (p in Pisnicky.vsechny) {
+        for (p in vsechnyPisnicky) {
             assertTrue(p.noty.none { it.slabika.endsWith("-") }, "${p.nazev}: pomlčka ve slabice")
             assertEquals("", p.noty.last().slovo.takeIf { p.noty.last().slabika.isEmpty() } ?: "", p.nazev)
         }

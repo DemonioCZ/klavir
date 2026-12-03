@@ -20,6 +20,7 @@ import cz.klavir.app.ui.ObrazovkaProRodice
 import cz.klavir.app.ui.ObrazovkaProfily
 import cz.klavir.app.ui.ObrazovkaVysledek
 import cz.klavir.jadro.Hodnoceni
+import cz.klavir.jadro.KatalogPisnicek
 import cz.klavir.jadro.Odznaky
 import org.junit.Rule
 import org.junit.Test
@@ -70,7 +71,11 @@ class NahledyTest {
     @Test fun profily() = obrazovka { s -> ObrazovkaProfily(s) }
     @Test fun domu() = obrazovka { s -> ObrazovkaDomu(s) }
     @Test fun uceni() = obrazovka { s -> ObrazovkaUceni(s) }
-    @Test fun seznamPisnicek() = obrazovka { s -> ObrazovkaPisnicky(s) }
+    /** Koledy z katalogu na GitHubu (v testu se čtou ze souboru v repozitáři). */
+    private val koledy by lazy { KatalogPisnicek.zJsonPrisne(java.io.File("../pisnicky/pisnicky.json").readText()) }
+
+    @Test fun seznamPisnicek() = obrazovka { s -> s.nastavStazene(koledy); ObrazovkaPisnicky(s) }
+    @Test fun pisnickaKoleda() = obrazovka { s -> s.nastavStazene(koledy); ObrazovkaPisnicka(s, "pasli_ovce_valasi") {} }
     @Test fun lekcePrstiky() = obrazovka { s -> ObrazovkaLekce(s, "prstiky") {} }
     @Test fun lekceCde() = obrazovka { s -> ObrazovkaLekce(s, "cde") {} }
     @Test fun lekceFg() = obrazovka { s -> ObrazovkaLekce(s, "fg") {} }

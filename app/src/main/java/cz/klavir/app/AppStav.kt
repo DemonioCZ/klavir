@@ -4,13 +4,17 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import cz.klavir.app.data.StahovaniPisnicek
 import cz.klavir.app.data.UlozisteProfilu
 import cz.klavir.app.zvuk.Mikrofon
 import cz.klavir.app.zvuk.Predcitac
 import cz.klavir.app.zvuk.Syntezator
 import cz.klavir.jadro.Hodnoceni
+import cz.klavir.jadro.KatalogPisnicek
 import cz.klavir.jadro.Noty
 import cz.klavir.jadro.Odznak
+import cz.klavir.jadro.Pisnicka
+import cz.klavir.jadro.Pisnicky
 import cz.klavir.jadro.Profil
 import java.time.LocalDate
 
@@ -38,12 +42,31 @@ sealed interface Obrazovka {
  * Stav celé aplikace: profily, aktuální obrazovka a zvukové služby.
  * Hodnoty v mutableStateOf automaticky překreslí obrazovku při změně.
  */
-class AppStav(context: Context) {
+class AppStav(private val context: Context) {
     val uloziste = UlozisteProfilu(context)
     val mikrofon = Mikrofon()
     val syntezator = Syntezator().apply { pripravit(Noty.C4 - 12..Noty.C4 + 12) }
     val predcitac = Predcitac(context)
     private val nastaveni = context.getSharedPreferences("nastaveni", Context.MODE_PRIVATE)
+
+    /** Vestavěné písničky + písničky stažené z GitHubu (viz [StahovaniPisnicek]). */
+    var pisnicky by mutableStateOf(KatalogPisnicek.spoj(Pisnicky.vsechny, StahovaniPisnicek.nactiUlozene(context)))
+        private set
+    val pocetStazenych get() = pisnicky.size - Pisnicky.vsechny.size
+
+    /** Nastaví stažené písničky přímo (náhledy a testy bez internetu). */
+    fun nastavStazene(stazene: List<Pisnicka>) {
+        pisnicky = KatalogPisnicek.spoj(Pisnicky.vsechny, stazene)
+    }
+
+    fun pisnicka(id: String): Pisnicka? = pisnicky.firstOrNull { it.id == id }
+
+    /** Stáhne nové písničky; vrací počet nově přibylých. Chyby (např. bez internetu) vyhodí výjimku. */
+    suspend fun obnovPisnicky(): Int {
+        val pred = pisnicky.map { it.id }.toSet()
+        pisnicky = KatalogPisnicek.spoj(Pisnicky.vsechny, StahovaniPisnicek.stahni(context))
+        return pisnicky.count { it.id !in pred }
+    }
 
     var profily by mutableStateOf(uloziste.nacti())
         private set

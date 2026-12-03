@@ -201,9 +201,9 @@ fun ObrazovkaDomu(stav: AppStav) {
         Spacer(Modifier.height(24.dp))
         // dvě velké sekce: Učení (lekce) a Písničky
         val hotoveLekce = Lekce1az5.vsechny.count { (p.hvezdyLekci[it.id] ?: 0) > 0 }
-        val odemcenePisnicky = Pisnicky.vsechny.count { p.pisnickaOdemcena(it) }
-        val zahranePisnicky = Pisnicky.vsechny.count { (p.hvezdyPisnicek[it.id] ?: 0) > 0 }
-        val novaPisnicka = Pisnicky.vsechny.any { p.pisnickaOdemcena(it) && (p.hvezdyPisnicek[it.id] ?: 0) == 0 }
+        val odemcenePisnicky = stav.pisnicky.count { p.pisnickaOdemcena(it) }
+        val zahranePisnicky = stav.pisnicky.count { (p.hvezdyPisnicek[it.id] ?: 0) > 0 }
+        val novaPisnicka = stav.pisnicky.any { p.pisnickaOdemcena(it) && (p.hvezdyPisnicek[it.id] ?: 0) == 0 }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             VelkaSekce(
                 "📚", "Učení", "Prstíky, klávesy a noty",
@@ -212,7 +212,7 @@ fun ObrazovkaDomu(stav: AppStav) {
             ) { stav.jdi(Obrazovka.Uceni) }
             VelkaSekce(
                 "🎵", "Písničky", "Lidové písničky podle not",
-                "Zahráno $zahranePisnicky z ${Pisnicky.vsechny.size}, odemčeno $odemcenePisnicky",
+                "Zahráno $zahranePisnicky z ${stav.pisnicky.size}, odemčeno $odemcenePisnicky",
                 if (novaPisnicka) "nová písnička čeká!" else null, Barvy.zelena, Modifier.weight(1f),
             ) { stav.jdi(Obrazovka.SeznamPisnicek) }
         }
@@ -220,7 +220,7 @@ fun ObrazovkaDomu(stav: AppStav) {
         Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Tlacitko("🏅 Odznaky", hlavni = false) { stav.jdi(Obrazovka.Odznaky) }
             val pokracovat: Obrazovka = dalsiLekce?.let { Obrazovka.Lekce(it.id) }
-                ?: Pisnicky.vsechny.firstOrNull { p.pisnickaOdemcena(it) && (p.hvezdyPisnicek[it.id] ?: 0) < 3 }?.let { Obrazovka.Pisnicka(it.id) }
+                ?: stav.pisnicky.firstOrNull { p.pisnickaOdemcena(it) && (p.hvezdyPisnicek[it.id] ?: 0) < 3 }?.let { Obrazovka.Pisnicka(it.id) }
                 ?: Obrazovka.Pisnicka(Pisnicky.skakalPes.id)
             Tlacitko("▶ Pokračovat") { stav.jdi(pokracovat) }
         }
@@ -307,7 +307,7 @@ fun ObrazovkaPisnicky(stav: AppStav) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 32.dp, vertical = 20.dp)) {
         HorniLista("🎵 Písničky", onZpet = { stav.zpet() }) { Pilulka("⭐ ${p.hvezdyCelkem}") }
         Spacer(Modifier.height(16.dp))
-        Mrizka(Pisnicky.vsechny, 4) { s, mod ->
+        Mrizka(stav.pisnicky, 4) { s, mod ->
             val odemcena = p.pisnickaOdemcena(s)
             val hvezdy = p.hvezdyPisnicek[s.id] ?: 0
             Column(
@@ -504,6 +504,10 @@ fun ObrazovkaProRodice(stav: AppStav) {
             Column(Modifier.fillMaxWidth().karta().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Aktualizace aplikace", style = styl(26))
                 Text("Nainstalovaná verze: ${BuildConfigInfo.nazevVerze(kontext)}", style = styl(18, tucne = false, barva = Barvy.tlumeny))
+                Text(
+                    "Nové písničky se stahují samy po spuštění aplikace, bez aktualizace. Staženo písniček: ${stav.pocetStazenych}",
+                    style = styl(18, tucne = false, barva = Barvy.tlumeny),
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Tlacitko("Zkontrolovat aktualizace", hlavni = nalezena == null, velikost = 20, povoleno = !stahuje) {
                         aktualizace = "Hledám novou verzi…"

@@ -233,7 +233,7 @@ private enum class Rezim { CEKAM, TEMPO }
 
 @Composable
 fun ObrazovkaPisnicka(stav: AppStav, id: String, onPozadatOMikrofon: () -> Unit) {
-    val pisnicka = Pisnicky.podleId(id) ?: return
+    val pisnicka = stav.pisnicka(id) ?: return
     val noty = pisnicka.noty
     var rezim by remember(id) { mutableStateOf(Rezim.CEKAM) }
     var kolo by remember(id) { mutableIntStateOf(0) } // zvýšením se písnička začne znovu
@@ -257,7 +257,7 @@ fun ObrazovkaPisnicka(stav: AppStav, id: String, onPozadatOMikrofon: () -> Unit)
     fun dokonci() {
         if (hotovo) return
         hotovo = true
-        val dalsi = Pisnicky.vsechny.getOrNull(Pisnicky.vsechny.indexOf(pisnicka) + 1)
+        val dalsi = stav.pisnicky.getOrNull(stav.pisnicky.indexOf(pisnicka) + 1)
         val p = stav.aktivni
         val dalsiObr: Obrazovka = if (dalsi != null && p != null && p.pisnickaOdemcena(dalsi)) Obrazovka.Pisnicka(dalsi.id) else Obrazovka.Domu
         rozsah.launch {

@@ -46,7 +46,7 @@ data class Pisnicka(
  * vlnovka je mezera uvnitř slabiky („k~Tá-“), podtržítko = bez textu.
  * Slovo může pokračovat i přes taktovou čáru.
  */
-private class Zapis {
+internal class Zapis {
     val noty = mutableListOf<Nota>()
     private val rozepsaneSlovo = StringBuilder()
 

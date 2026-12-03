@@ -1,0 +1,242 @@
+{
+  "verze": 1,
+  "popis": "Písničky, které si aplikace Klavírní samouk stáhne po spuštění. Formát viz jadro/.../KatalogPisnicek.kt",
+  "pisnicky": [
+    {
+      "id": "pasli_ovce_valasi",
+      "nazev": "Pásli ovce valaši",
+      "obrazek": "🐑",
+      "taktDoby": 4,
+      "tempo": 96,
+      "poloha": "Začátek: palec na F, malíček na vysokém C; pak poloha C",
+      "potrebaHvezd": 0,
+      "zdroj": "pavelhokr.cz",
+      "takty": [
+        {
+          "tony": "C5 G G F",
+          "prsty": "5 2 2 1",
+          "slabiky": "Pás- li ov- ce"
+        },
+        {
+          "tony": "E F G:2",
+          "prsty": "3 4 5",
+          "slabiky": "va- la- ši",
+          "posuny": {
+            "0": "Posuň ruku doleva: palec na C, prostředníček (3) na E"
+          }
+        },
+        {
+          "tony": "C5 G G F",
+          "prsty": "5 2 2 1",
+          "slabiky": "při bet- lém- ské",
+          "posuny": {
+            "0": "Během dlouhé noty posuň ruku doprava: palec na F, malíček (5) na vysoké C"
+          }
+        },
+        {
+          "tony": "E D C:2",
+          "prsty": "3 2 1",
+          "slabiky": "sa- la- ši",
+          "posuny": {
+            "0": "Posuň ruku doleva: palec na C, prostředníček (3) na E"
+          }
+        },
+        {
+          "tony": "C E E F",
+          "prsty": "1 3 3 4",
+          "slabiky": "Haj- dom haj- dom"
+        },
+        {
+          "tony": "E D E:2",
+          "prsty": "3 2 3",
+          "slabiky": "tyd- li- dom"
+        },
+        {
+          "tony": "C E E F",
+          "prsty": "1 3 3 4",
+          "slabiky": "Haj- dom haj- dom"
+        },
+        {
+          "tony": "E D C:2",
+          "prsty": "3 2 1",
+          "slabiky": "ty- dli- dom"
+        }
+      ]
+    },
+    {
+      "id": "stedrej_vecer",
+      "nazev": "Štědrej večer nastal",
+      "obrazek": "🎄",
+      "taktDoby": 2,
+      "tempo": 88,
+      "poloha": "Začátek v poloze C, uprostřed posun do polohy D a zpět",
+      "potrebaHvezd": 0,
+      "zdroj": "pavelhokr.cz",
+      "takty": [
+        {
+          "tony": "C E",
+          "prsty": "1 3",
+          "slabiky": "Ště- drej"
+        },
+        {
+          "tony": "F:0.5 E:0.5 D",
+          "prsty": "4 3 2",
+          "slabiky": "ve- čer na-"
+        },
+        {
+          "tony": "C:2",
+          "prsty": "1",
+          "slabiky": "stal"
+        },
+        {
+          "tony": "E G",
+          "prsty": "2 4",
+          "slabiky": "Ště- drej",
+          "posuny": {
+            "0": "Během dlouhé noty posuň ruku o klávesu doprava: palec na D"
+          }
+        },
+        {
+          "tony": "G:0.5 F:0.5 F:0.5 A:0.5",
+          "prsty": "4 3 3 5",
+          "slabiky": "ve- čer na- stal"
+        },
+        {
+          "tony": "D F",
+          "prsty": "1 3",
+          "slabiky": "ko- le-"
+        },
+        {
+          "tony": "F:0.5 E:0.5 E:0.5 G:0.5",
+          "prsty": "3 2 2 4",
+          "slabiky": "dy při- chy- stal"
+        },
+        {
+          "tony": "C E",
+          "prsty": "1 3",
+          "slabiky": "ko- le-",
+          "posuny": {
+            "0": "Posuň ruku o klávesu zpátky doleva: palec na C"
+          }
+        },
+        {
+          "tony": "F:0.5 E:0.5 D",
+          "prsty": "4 3 2",
+          "slabiky": "dy při- chy-"
+        },
+        {
+          "tony": "C:2",
+          "prsty": "1",
+          "slabiky": "stal"
+        }
+      ]
+    },
+    {
+      "id": "stesti_zdravi",
+      "nazev": "Štěstí, zdraví",
+      "obrazek": "⭐",
+      "taktDoby": 4,
+      "tempo": 100,
+      "poloha": "Poloha D (palec na D), na dlouhé C se ruka posune do polohy C",
+      "potrebaHvezd": 0,
+      "zdroj": "pavelhokr.cz",
+      "takty": [
+        {
+          "tony": "G G G A",
+          "prsty": "4 4 4 5",
+          "slabiky": "Ště- stí zdra- ví"
+        },
+        {
+          "tony": "F F F G",
+          "prsty": "3 3 3 4",
+          "slabiky": "po- koj sva- tý"
+        },
+        {
+          "tony": "E E D D",
+          "prsty": "2 2 1 2",
+          "slabiky": "vin- šu- je- me",
+          "posuny": {
+            "3": "Stejné D zahraj ukazováčkem (2): ruka se posune do polohy C"
+          }
+        },
+        {
+          "tony": "C:4",
+          "prsty": "1",
+          "slabiky": "vám"
+        },
+        {
+          "tony": "G G G A",
+          "prsty": "4 4 4 5",
+          "slabiky": "Nej- prv pá- nu",
+          "posuny": {
+            "0": "Během dlouhé noty posuň ruku o klávesu doprava: palec na D"
+          }
+        },
+        {
+          "tony": "F F F G",
+          "prsty": "3 3 3 4",
+          "slabiky": "hos- po- dá- ři"
+        },
+        {
+          "tony": "E E D D",
+          "prsty": "2 2 1 2",
+          "slabiky": "pak va- šim dít-",
+          "posuny": {
+            "3": "Stejné D zahraj ukazováčkem (2): ruka se posune do polohy C"
+          }
+        },
+        {
+          "tony": "C:4",
+          "prsty": "1",
+          "slabiky": "kám"
+        },
+        {
+          "tony": "E E E D",
+          "prsty": "3 3 3 2",
+          "slabiky": "Z~da- le- ka se"
+        },
+        {
+          "tony": "E G F:2",
+          "prsty": "3 5 4",
+          "slabiky": "be- re- me"
+        },
+        {
+          "tony": "E E E D",
+          "prsty": "3 3 3 2",
+          "slabiky": "no- vi- nu vám"
+        },
+        {
+          "tony": "E A G:2",
+          "prsty": "2 5 4",
+          "slabiky": "ne- se- me",
+          "posuny": {
+            "0": "Posuň ruku o klávesu doprava: palec na D"
+          }
+        },
+        {
+          "tony": "G G G A",
+          "prsty": "4 4 4 5",
+          "slabiky": "co jest nám se"
+        },
+        {
+          "tony": "F F F G",
+          "prsty": "3 3 3 4",
+          "slabiky": "při- ho- di- lo"
+        },
+        {
+          "tony": "E E D D",
+          "prsty": "2 2 1 2",
+          "slabiky": "v~měs- tě Bet- lé-",
+          "posuny": {
+            "3": "Stejné D zahraj ukazováčkem (2): ruka se posune do polohy C"
+          }
+        },
+        {
+          "tony": "C:4",
+          "prsty": "1",
+          "slabiky": "mě"
+        }
+      ]
+    }
+  ]
+}

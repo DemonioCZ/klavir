@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.core.content.ContextCompat
 import cz.klavir.app.ui.Barvy
@@ -82,6 +83,8 @@ fun KlavirApp(stav: AppStav, pozadatOMikrofon: () -> Unit, onKonec: () -> Unit) 
     BackHandler {
         if (!stav.zpet()) onKonec()
     }
+    // po spuštění si zkusí stáhnout nové písničky (bez internetu se nic nestane)
+    LaunchedEffect(Unit) { runCatching { stav.obnovPisnicky() } }
     AnimatedContent(
         targetState = stav.obrazovka,
         transitionSpec = { fadeIn() togetherWith fadeOut() },
